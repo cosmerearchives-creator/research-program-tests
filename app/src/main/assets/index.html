@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookshelf</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header><h1>Bookshelf</h1><button class="primary" id="add">＋ Add book</button></header>
+<nav><button id="owned">My shelf</button><button id="wish">Wishlist</button></nav>
+<input type="search" id="search" placeholder="Search by title, author or ISBN" aria-label="Search current collection">
+<p id="total"></p>
+<section id="shelf"></section>
+<div id="empty">
+<svg viewBox="0 0 180 120" width="168" aria-hidden="true">
+<g stroke="#493928" stroke-width="2" stroke-linejoin="round">
+<path fill="#387264" d="M25 100V20H49V100Z"/>
+<path fill="#ce6843" d="M49 100V32H69V100Z"/>
+<path fill="#ebb85e" d="M69 100V12H96V100Z"/>
+<path fill="#77969c" d="M97 32L119 24L145 92L123 100Z"/>
+<path stroke="#fff3ce" stroke-width="4" d="M29 32H45M29 87H45M54 46H64M74 24H91M74 31H91M74 86H91M106 42L119 37M123 85L136 80"/>
+<path fill="#ab7048" d="M9 100H171V108H9Z"/></g></svg>
+<h2 id="intro"></h2><p id="hint"></p>
+<button id="quick" class="primary">Scan ISBN</button>
+</div>
+</main>
+<dialog id="editor">
+<form id="book">
+<header><h2 id="heading"></h2><button type="button" id="close" aria-label="Close">✕</button></header>
+<button type="button" id="scan">Scan ISBN barcode</button>
+<label>ISBN (optional)<span class="line"><input id="isbn" inputmode="text" placeholder="10 or 13 digits"><button type="button" id="lookup">Look up</button></span></label>
+<p id="message" role="status"></p>
+<img id="preview" hidden alt="Book cover">
+<label>Title<input id="title" required maxlength="300"></label>
+<label>Author<input id="author" maxlength="300"></label>
+<label>Collection<select id="collection"><option value="owned">My shelf</option><option value="wish">Wishlist</option></select></label>
+<button class="primary" id="save">Save book</button>
+<button type="button" id="remove">Remove book</button>
+</form>
+</dialog>
+<script src="app.js"></script>
+</html>

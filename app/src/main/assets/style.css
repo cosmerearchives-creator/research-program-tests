@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ec;color:#253e36;font:16px system-ui}
+main{max-width:940px;margin:auto;padding:24px 5%}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2{font:normal 36px Georgia;margin:0;letter-spacing:-1px}
+h2{font-size:26px}
+button,input,select{font:inherit;color:inherit;border:0;border-radius:12px;padding:12px;background:white}
+button{cursor:pointer;font-size:15px;font-weight:600;min-height:46px;background:#eee6d8}
+.primary,nav button.active{background:#205646;color:white}
+nav{background:#eee6d8;padding:4px;margin:24px 0 16px;border-radius:16px}
+nav button{flex:1}
+input,select{width:100%;min-width:0;border:1px solid #d9cfbe}
+p{font-size:14px;color:#686255;line-height:1.55}
+#empty{text-align:center;margin:7vh auto;max-width:300px}
+svg{margin-bottom:20px}
+#quick{margin-top:10px;padding-inline:30px}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:24px 0}
+.volume{min-width:0;background:none;padding:0;border-radius:0;align-self:start}
+.cover{display:flex;align-items:center;justify-content:center;position:relative;margin:auto;width:80%;aspect-ratio:2/3;background:#92452f;color:#fff2cc;font:18px Georgia;box-shadow:3px 3px 8px #37250d55,inset 6px 0 #0002;overflow:hidden;border-radius:3px}
+.volume:nth-child(even) .cover{background:#26564e}
+.cover img{position:absolute;width:100%;height:100%;inset:0}
+.volume:before{content:none}
+.wood{display:block;height:12px;background:linear-gradient(#e0b380 30%,#ae7144 31%,#925c34);box-shadow:0 5px 7px #56301133;margin-bottom:12px}
+.volume strong,.volume small{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:2px 6px}
+.volume small{font-weight:400;color:#686255}
+.cover span{overflow-wrap:anywhere;padding:10px}
+dialog{width:min(94%,440px);border:none;background:#faf6ec;color:inherit;border-radius:20px;padding:20px}
+dialog::backdrop{background:#12292391}
+form{display:grid;gap:14px}
+label{font-size:14px;font-weight:600}
+label input,select,.line{margin-top:5px;font:16px system-ui}
+.line input{margin:0}
+.line button{white-space:nowrap}
+#preview{max-height:125px;max-width:100%;margin:auto}
+#message{margin:0}
+#message:empty{display:none}
+#remove{color:#983b2d}
+@media(max-width:360px){h1{font-size:29px}}
