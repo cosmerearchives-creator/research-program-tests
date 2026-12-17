@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Open Home</string>
+    <string name="home">Home</string>
+    <string name="all_apps">All apps</string>
+    <string name="hidden_apps">Hidden apps</string>
+    <string name="hide_app">Hide</string>
+    <string name="show_app">Show</string>
+    <string name="hide_named_app">Hide %1$s</string>
+    <string name="show_named_app">Show %1$s</string>
+    <string name="no_hidden_apps">No hidden apps</string>
+    <string name="pin_home">Pin to Home</string>
+    <string name="unpin_home">Remove from Home</string>
+    <string name="dock_full">Remove a Home shortcut to make room.</string>
+    <string name="search_apps">Search apps</string>
+    <string name="set_default">Set as Home</string>
+    <string name="app_updates">App updates</string>
+    <string name="update_browser_unavailable">Install a browser to open app updates.</string>
+    <string name="no_apps">No apps to show</string>
+    <string name="no_matches">No matching apps</string>
+    <string name="app_unavailable">This app is unavailable.</string>
+    <string name="home_settings_unavailable">Home settings are unavailable on this device.</string>
+    <style name="LauncherTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#101B1B</item>
+        <item name="android:statusBarColor">#101B1B</item>
+        <item name="android:navigationBarColor">#101B1B</item>
+        <item name="android:colorAccent">#C9F494</item>
+    </style>
+</resources>

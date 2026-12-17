@@ -1,10 +1,13 @@
-name: Build and publish Bookshelf APK
+name: Build launcher APK
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
 jobs:
   android:
     runs-on: ubuntu-latest
@@ -17,35 +20,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build APK
-        run: gradle --no-daemon assembleDebug
-      - name: Prepare APK
-        env:
-          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: |
-          if [[ -n "$KEYSTORE" ]]; then
-            umask 077
-            trap 'rm -f "$RUNNER_TEMP/bookshelf.jks"' EXIT
-            printf '%s' "$KEYSTORE" | base64 --decode > "$RUNNER_TEMP/bookshelf.jks"
-            gradle --no-daemon assembleRelease
-            signer=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -1)
-            "$signer" sign --ks "$RUNNER_TEMP/bookshelf.jks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out Bookshelf.apk app/build/outputs/apk/release/app-release-unsigned.apk
-            "$signer" verify Bookshelf.apk
-            echo "SIGNING=Release signing enabled." >> "$GITHUB_ENV"
-          else
-            cp app/build/outputs/apk/debug/app-debug.apk Bookshelf.apk
-            echo "SIGNING=Debug signatures can differ between builds and prevent in-place updates. Uninstalling clears your library." >> "$GITHUB_ENV"
-          fi
+      - run: gradle --no-daemon assembleDebug lintDebug
       - uses: actions/upload-artifact@v4
         with:
-          name: Bookshelf-APK
-          path: Bookshelf.apk
-      - name: Publish to GitHub Releases
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "v0.7.${GITHUB_RUN_NUMBER}" Bookshelf.apk --title "Bookshelf v0.7.${GITHUB_RUN_NUMBER}" --notes "Android test build. Checks this repository for newer versions at startup. Android requires installation approval. $SIGNING" --latest --target "${GITHUB_SHA}"
+          name: OpenHome-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
